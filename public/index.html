@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SiteReport — Inspection Reports in 60 Seconds</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --orange: #E8500A;
+    --orange-light: #FDF0E8;
+    --orange-dark: #B83D06;
+    --black: #1A1714;
+    --warm-gray: #F5F3EF;
+    --mid-gray: #8C8880;
+    --border: #E2DED8;
+    --white: #FFFFFF;
+    --radius: 6px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-gray);
+    color: var(--black);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  nav {
+    background: var(--black);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 0.04em;
+    color: var(--white);
+  }
+
+  .nav-logo span { color: var(--orange); }
+
+  .nav-pill {
+    background: var(--orange);
+    color: white;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 16px;
+    border-radius: 100px;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+  }
+
+  .hero {
+    background: var(--black);
+    padding: 80px 2rem 72px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -60px;
+    width: 360px; height: 360px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,80,10,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    background: rgba(232,80,10,0.18);
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 8vw, 96px);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+
+  .hero h1 span { color: var(--orange); }
+
+  .hero-sub {
+    font-size: 18px;
+    font-weight: 300;
+    color: #A09C97;
+    max-width: 480px;
+    margin: 0 auto 40px;
+    line-height: 1.65;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--orange);
+    letter-spacing: 0.03em;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: #6B6761;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 4px;
+  }
+
+  .section {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 72px 2rem;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 12px;
+  }
+
+  .section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1;
+    letter-spacing: 0.03em;
+    color: var(--black);
+    margin-bottom: 16px;
+  }
+
+  .section-intro {
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--mid-gray);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 72px;
+  }
+
+  .feature {
+    background: var(--white);
+    padding: 28px 24px;
+  }
+
+  .feature-icon {
+    width: 36px; height: 36px;
+    background: var(--orange-light);
+    border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .feature-icon svg { width: 18px; height: 18px; }
+
+  .feature h3 {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--black);
+    margin-bottom: 8px;
+  }
+
+  .feature p {
+    font-size: 14px;
+    color: var(--mid-gray);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .demo-section {
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .demo-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 72px 2rem;
+  }
+
+  .demo-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  @media (max-width: 700px) {
+    .demo-layout { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; }
+  }
+
+  .form-panel {
+    background: var(--warm-gray);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px;
+  }
+
+  .form-panel h3 {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    margin-bottom: 20px;
+  }
+
+  .field { margin-bottom: 16px; }
+
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--black);
+    margin-bottom: 6px;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 9px 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--black);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    outline: none;
+    transition: border-color 0.15s;
+    appearance: none;
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    border-color: var(--orange);
+  }
+
+  .field textarea { resize: vertical; min-height: 80px; }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .generate-btn {
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px;
+    background: var(--orange);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    letter-spacing: 0.01em;
+    transition: background 0.15s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .generate-btn:hover { background: var(--orange-dark); }
+  .generate-btn:active { transform: scale(0.98); }
+  .generate-btn:disabled { background: #C4C0BB; cursor: not-allowed; transform: none; }
+
+  .output-panel {
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .output-placeholder {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: 1.5px dashed var(--border);
+    border-radius: 8px;
+    padding: 40px 24px;
+    color: var(--mid-gray);
+    gap: 12px;
+  }
+
+  .output-placeholder svg {
+    width: 40px; height: 40px;
+    opacity: 0.3;
+  }
+
+  .output-placeholder p {
+    font-size: 14px;
+    font-weight: 300;
+    max-width: 220px;
+    line-height: 1.6;
+  }
+
+  .report-output {
+    background: var(--warm-gray);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    display: none;
+  }
+
+  .report-header {
+    background: var(--black);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .report-header-left { display: flex; align-items: center; gap: 10px; }
+
+  .report-badge {
+    background: var(--orange);
+    color: white;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 3px;
+  }
+
+  .report-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--white);
+  }
+
+  .report-body {
+    padding: 20px;
+    font-size: 13.5px;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--black);
+    white-space: pre-wrap;
+    font-family: 'DM Sans', sans-serif;
+    min-height: 200px;
+  }
+
+  .report-body .streaming-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 14px;
+    background: var(--orange);
+    animation: blink 0.8s infinite;
+    vertical-align: middle;
+    margin-left: 2px;
+  }
+
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  .copy-btn {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.7);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .copy-btn:hover { background: rgba(255,255,255,0.1); color: white; }
+
+  .pricing-section { background: var(--black); }
+  .pricing-section .section { padding: 80px 2rem; }
+  .pricing-section h2 { color: var(--white); }
+  .pricing-section .section-label { color: var(--orange); }
+  .pricing-section .section-intro { color: #6B6761; }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .plan {
+    background: #231F1C;
+    border: 1px solid #2E2A27;
+    border-radius: 8px;
+    padding: 28px;
+  }
+
+  .plan.featured {
+    border-color: var(--orange);
+    position: relative;
+  }
+
+  .plan-badge {
+    position: absolute;
+    top: -11px;
+    left: 24px;
+    background: var(--orange);
+    color: white;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+
+  .plan-name {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #6B6761;
+    margin-bottom: 12px;
+  }
+
+  .plan-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--white);
+    letter-spacing: 0.03em;
+    line-height: 1;
+  }
+
+  .plan-price sup {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 300;
+    vertical-align: super;
+    letter-spacing: 0;
+  }
+
+  .plan-period {
+    font-size: 13px;
+    color: #6B6761;
+    margin-bottom: 24px;
+    margin-top: 4px;
+  }
+
+  .plan-divider {
+    border: none;
+    border-top: 1px solid #2E2A27;
+    margin-bottom: 20px;
+  }
+
+  .plan-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .plan-features li {
+    font-size: 14px;
+    font-weight: 300;
+    color: #A09C97;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .plan-features li::before {
+    content: '';
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--orange);
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+
+  .cta-section {
+    text-align: center;
+    padding: 80px 2rem;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .cta-section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 6vw, 68px);
+    color: var(--black);
+    line-height: 0.95;
+    letter-spacing: 0.03em;
+    margin-bottom: 20px;
+  }
+
+  .cta-section h2 span { color: var(--orange); }
+
+  .cta-section p {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--mid-gray);
+    margin-bottom: 32px;
+    line-height: 1.7;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: var(--black);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 14px 36px;
+    border-radius: 100px;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: background 0.15s;
+  }
+  .cta-btn:hover { background: var(--orange); }
+
+  footer {
+    background: var(--black);
+    text-align: center;
+    padding: 24px;
+    font-size: 13px;
+    color: #4A4742;
+  }
+
+  footer span { color: var(--orange); }
+
+  .spinner {
+    width: 16px; height: 16px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: none;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Site<span>Report</span></div>
+  <a href="#demo" class="nav-pill">Try the demo</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-eyebrow">AI-powered for the trades</div>
+  <h1>Inspection reports.<br><span>Done in 60 seconds.</span></h1>
+  <p class="hero-sub">Stop spending your evenings writing up job site reports. Fill in a few fields, get a professional document instantly.</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">60s</div>
+      <div class="stat-label">per report</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3.7M</div>
+      <div class="stat-label">US construction firms</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">4 hrs</div>
+      <div class="stat-label">saved per week</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-label">Why SiteReport</div>
+  <h2>Built for the<br>job site. Not a desk.</h2>
+  <p class="section-intro">Contractors, foremen, and project managers waste hours every week on paperwork. SiteReport turns your notes into professional inspection reports in seconds.</p>
+
+  <div class="features-grid">
+    <div class="feature">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#E8500A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/>
+        </svg>
+      </div>
+      <h3>Professional formatting</h3>
+      <p>Every report comes out clean, structured, and client-ready. No cleaning up formatting at the end of a long day.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#E8500A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+        </svg>
+      </div>
+      <h3>Under 60 seconds</h3>
+      <p>Fill in what you know, hit generate. Your report is ready before you've finished your coffee.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#E8500A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <h3>OSHA-aware language</h3>
+      <p>Reports use industry-standard terminology. Keeps you covered and keeps clients confident.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#E8500A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>
+        </svg>
+      </div>
+      <h3>Mobile-first</h3>
+      <p>Works on your phone on the site. No laptop needed. Fill it in, send it out, move on.</p>
+    </div>
+  </div>
+</section>
+
+<section class="demo-section" id="demo">
+  <div class="demo-inner">
+    <div class="section-label">Live demo</div>
+    <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,5vw,56px);line-height:1;letter-spacing:0.03em;color:var(--black);margin-bottom:12px;">Try it right now</h2>
+    <p style="font-size:17px;font-weight:300;color:var(--mid-gray);margin-bottom:40px;line-height:1.7;">Fill in the details below and watch a real inspection report generate in seconds. This is exactly what your customers will see.</p>
+
+    <div class="demo-layout">
+      <div class="form-panel">
+        <h3>Job site details</h3>
+
+        <div class="field">
+          <label>Company name</label>
+          <input type="text" id="company" placeholder="e.g. Rivera Contracting LLC" />
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>Inspector name</label>
+            <input type="text" id="inspector" placeholder="e.g. Mike Torres" />
+          </div>
+          <div class="field">
+            <label>Date</label>
+            <input type="date" id="date" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Project / site address</label>
+          <input type="text" id="site" placeholder="e.g. 4820 Riverside Dr, Unit 3" />
+        </div>
+
+        <div class="field">
+          <label>Trade / project type</label>
+          <select id="trade">
+            <option value="">Select trade...</option>
+            <option>General construction</option>
+            <option>Electrical</option>
+            <option>Plumbing</option>
+            <option>HVAC</option>
+            <option>Roofing</option>
+            <option>Concrete & foundations</option>
+            <option>Framing / carpentry</option>
+            <option>Demolition</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Work completed today</label>
+          <textarea id="work" placeholder="e.g. Completed rough-in plumbing on second floor, installed PVC drain lines, pressure tested main line..."></textarea>
+        </div>
+
+        <div class="field">
+          <label>Issues or hazards noted (optional)</label>
+          <textarea id="issues" placeholder="e.g. Subfloor soft spot near bathroom, flagged for structural review..." style="min-height:60px;"></textarea>
+        </div>
+
+        <button class="generate-btn" id="generateBtn" onclick="generateReport()">
+          <div class="spinner" id="spinner"></div>
+          <span id="btnText">Generate inspection report</span>
+        </button>
+      </div>
+
+      <div class="output-panel">
+        <div class="output-placeholder" id="placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10 9 9 9 8 9"/>
+          </svg>
+          <p>Your generated report will appear here</p>
+        </div>
+
+        <div class="report-output" id="reportOutput">
+          <div class="report-header">
+            <div class="report-header-left">
+              <div class="report-badge">Report</div>
+              <div class="report-title" id="reportTitle">Site Inspection Report</div>
+            </div>
+            <button class="copy-btn" onclick="copyReport()">Copy</button>
+          </div>
+          <div class="report-body" id="reportBody"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing-section">
+  <div class="section">
+    <div class="section-label">Pricing</div>
+    <h2 style="color:white;">Simple pricing.<br>No surprises.</h2>
+    <p class="section-intro" style="margin-bottom:40px;">One tool, one price. Cancel any time.</p>
+
+    <div class="pricing-grid">
+      <div class="plan">
+        <div class="plan-name">Starter</div>
+        <div class="plan-price"><sup>$</sup>49</div>
+        <div class="plan-period">per month</div>
+        <hr class="plan-divider">
+        <ul class="plan-features">
+          <li>Up to 30 reports per month</li>
+          <li>Inspection report templates</li>
+          <li>Email & PDF export</li>
+          <li>Mobile-friendly</li>
+        </ul>
+      </div>
+
+      <div class="plan featured">
+        <div class="plan-badge">Most popular</div>
+        <div class="plan-name">Pro</div>
+        <div class="plan-price"><sup>$</sup>99</div>
+        <div class="plan-period">per month</div>
+        <hr class="plan-divider">
+        <ul class="plan-features">
+          <li>Unlimited reports</li>
+          <li>All report types (OSHA, progress, bid)</li>
+          <li>Your logo on every report</li>
+          <li>Client email delivery</li>
+          <li>Priority support</li>
+        </ul>
+      </div>
+
+      <div class="plan">
+        <div class="plan-name">Team</div>
+        <div class="plan-price"><sup>$</sup>199</div>
+        <div class="plan-period">per month</div>
+        <hr class="plan-divider">
+        <ul class="plan-features">
+          <li>Up to 10 team members</li>
+          <li>Project-level organization</li>
+          <li>Admin dashboard</li>
+          <li>API access</li>
+          <li>Dedicated onboarding</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>Stop writing.<br><span>Start building.</span></h2>
+  <p>SiteReport gives you back the hours you spend on paperwork every week. Try it free for 14 days — no card required.</p>
+  <a href="#demo" class="cta-btn">Start free trial</a>
+</section>
+
+<footer>
+  &copy; 2026 <span>SiteReport</span> — Built for the trades
+</footer>
+
+<script>
+  document.getElementById('date').valueAsDate = new Date();
+
+  async function generateReport() {
+    const company = document.getElementById('company').value.trim();
+    const inspector = document.getElementById('inspector').value.trim();
+    const date = document.getElementById('date').value;
+    const site = document.getElementById('site').value.trim();
+    const trade = document.getElementById('trade').value;
+    const work = document.getElementById('work').value.trim();
+    const issues = document.getElementById('issues').value.trim();
+
+    if (!work) {
+      alert('Please describe the work completed today.');
+      return;
+    }
+
+    const btn = document.getElementById('generateBtn');
+    const spinner = document.getElementById('spinner');
+    const btnText = document.getElementById('btnText');
+    btn.disabled = true;
+    spinner.style.display = 'block';
+    btnText.textContent = 'Generating...';
+
+    document.getElementById('placeholder').style.display = 'none';
+    const reportOutput = document.getElementById('reportOutput');
+    reportOutput.style.display = 'block';
+
+    const reportTitle = document.getElementById('reportTitle');
+    reportTitle.textContent = (company || 'Site') + ' — Inspection Report';
+
+    const reportBody = document.getElementById('reportBody');
+    reportBody.innerHTML = '<span class="streaming-cursor"></span>';
+
+    const prompt = `You are a professional construction documentation assistant. Generate a clean, professional job site inspection report based on the following details.
+
+Company: ${company || 'Not specified'}
+Inspector: ${inspector || 'Not specified'}
+Date: ${date || 'Today'}
+Site / Project address: ${site || 'Not specified'}
+Trade / Project type: ${trade || 'General construction'}
+Work completed today: ${work}
+Issues or hazards noted: ${issues || 'None reported'}
+
+Write a professional inspection report with these sections:
+- INSPECTION SUMMARY (2-3 sentences overview)
+- WORK COMPLETED (detailed bullet points of what was done)
+- SITE CONDITIONS (safety, cleanliness, access, weather if relevant)
+- ISSUES & ACTION ITEMS (if any issues noted, list them with recommended action; if none, state site is clear)
+- NEXT STEPS (what happens next on this project)
+- SIGN-OFF LINE (inspector name, date, company)
+
+Use clear, professional construction industry language. Be specific and factual. Format it cleanly with section headers in ALL CAPS followed by a colon. Keep the tone professional but plain — no fluff. Total length: 250-350 words.`;
+
+    try {
+      const response = await fetch('/api/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt })
+      });
+
+      reportBody.innerHTML = '';
+      let fullText = '';
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+
+        const chunk = decoder.decode(value);
+        const lines = chunk.split('\n');
+
+        for (const line of lines) {
+          if (line.startsWith('data: ')) {
+            const data = line.slice(6);
+            if (data === '[DONE]') continue;
+            try {
+              const parsed = JSON.parse(data);
+              if (parsed.type === 'content_block_delta' && parsed.delta?.text) {
+                fullText += parsed.delta.text;
+                reportBody.textContent = fullText;
+                reportBody.scrollTop = reportBody.scrollHeight;
+              }
+            } catch {}
+          }
+        }
+      }
+
+      if (!fullText) {
+        reportBody.textContent = 'Something went wrong generating the report. Please try again.';
+      }
+
+    } catch (err) {
+      reportBody.textContent = 'Error connecting to the AI. Please check your connection and try again.';
+    }
+
+    btn.disabled = false;
+    spinner.style.display = 'none';
+    btnText.textContent = 'Generate inspection report';
+  }
+
+  function copyReport() {
+    const text = document.getElementById('reportBody').textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.querySelector('.copy-btn');
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = 'Copy', 2000);
+    });
+  }
+</script>
+</body>
+</html>
